@@ -1,0 +1,165 @@
+### Create Owner
+POST http://localhost:5254/api/owners
+Content-Type: application/json
+
+{
+  "name": "Maria Gonzalez",
+  "email": "maria@million.com",
+  "phone": "+1 305-234-5678"
+}
+
+### Create Property 1 - Luxury Apartment Miami Beach
+POST http://localhost:5254/api/properties
+Content-Type: application/json
+
+{
+  "idOwner": "{{ownerId}}",
+  "name": "Luxury Apartment in Miami Beach",
+  "description": "Elegant apartment with panoramic city views, located in the heart of South Beach. Features luxury finishes, fully equipped kitchen and spacious areas.",
+  "price": 350000,
+  "priceType": "sale",
+  "currency": "USD",
+  "images": [
+    "https://images.pexels.com/photos/1643383/pexels-photo-1643383.jpeg",
+    "https://images.pexels.com/photos/2724749/pexels-photo-2724749.jpeg",
+    "https://images.pexels.com/photos/2062426/pexels-photo-2062426.jpeg"
+  ],
+  "location": {
+    "city": "Miami",
+    "zone": "South Beach",
+    "address": "Ocean Drive 1234",
+    "lat": 25.7907,
+    "lng": -80.13
+  },
+  "details": {
+    "area": 120,
+    "bedrooms": 3,
+    "bathrooms": 2,
+    "parking": 2,
+    "yearBuilt": 2020
+  },
+  "amenities": ["pool", "gym", "security", "balcony", "parking"],
+  "propertyType": "apartment",
+  "agent": {
+    "name": "Maria Gonzalez",
+    "phone": "+1 305-234-5678",
+    "email": "maria@million.com",
+    "image": "https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg",
+    "rating": 4.8,
+    "properties": 45
+  },
+  "featured": true
+}
+
+### Create Property 2 - Exclusive House Orlando
+POST http://localhost:5254/api/properties
+Content-Type: application/json
+
+{
+  "idOwner": "{{ownerId}}",
+  "name": "Exclusive House - Orlando",
+  "description": "Beautiful house in private gated community with spacious gardens, pool and recreational areas. Perfect for families seeking tranquility and security.",
+  "price": 4500,
+  "priceType": "rent",
+  "currency": "USD",
+  "images": [
+    "https://images.pexels.com/photos/106399/pexels-photo-106399.jpeg",
+    "https://images.pexels.com/photos/1396122/pexels-photo-1396122.jpeg",
+    "https://images.pexels.com/photos/1080696/pexels-photo-1080696.jpeg"
+  ],
+  "location": {
+    "city": "Orlando",
+    "zone": "Windermere",
+    "address": "The Reserve at Windermere, House 15",
+    "lat": 28.5383,
+    "lng": -81.3792
+  },
+  "details": {
+    "area": 280,
+    "bedrooms": 4,
+    "bathrooms": 3,
+    "parking": 3,
+    "yearBuilt": 2018
+  },
+  "amenities": ["garden", "pool", "security", "terrace", "parking", "social area"],
+  "propertyType": "house",
+  "agent": {
+    "name": "Carlos Mendoza",
+    "phone": "+1 407-345-6789",
+    "email": "carlos@million.com",
+    "image": "https://images.pexels.com/photos/1222271/pexels-photo-1222271.jpeg",
+    "rating": 4.9,
+    "properties": 32
+  },
+  "featured": true
+}
+
+### Create Property 3 - Corporate Office Tampa
+POST http://localhost:5254/api/properties
+Content-Type: application/json
+
+{
+  "idOwner": "{{ownerId}}",
+  "name": "Corporate Office Downtown Tampa",
+  "description": "Modern office in business building with panoramic views. Ideal for growing companies, with easy access to public transportation and parking.",
+  "price": 2800,
+  "priceType": "rent",
+  "currency": "USD",
+  "images": [
+    "https://images.pexels.com/photos/1170412/pexels-photo-1170412.jpeg",
+    "https://images.pexels.com/photos/380769/pexels-photo-380769.jpeg",
+    "https://images.pexels.com/photos/2747449/pexels-photo-2747449.jpeg"
+  ],
+  "location": {
+    "city": "Tampa",
+    "zone": "Downtown",
+    "address": "Business Tower, 12th Floor",
+    "lat": 27.9506,
+    "lng": -82.4572
+  },
+  "details": {
+    "area": 150,
+    "bedrooms": 0,
+    "bathrooms": 2,
+    "parking": 4,
+    "yearBuilt": 2019
+  },
+  "amenities": ["air conditioning", "security", "elevator", "parking", "reception"],
+  "propertyType": "office",
+  "agent": {
+    "name": "Ana Rodriguez",
+    "phone": "+1 813-456-7890",
+    "email": "ana@million.com",
+    "image": "https://images.pexels.com/photos/415829/pexels-photo-415829.jpeg",
+    "rating": 4.7,
+    "properties": 28
+  },
+  "featured": false
+}
+
+### Obtener todas las propiedades
+GET http://localhost:5254/api/properties
+
+### Buscar propiedades por ciudad
+GET http://localhost:5254/api/properties/search?city=Miami
+
+### Buscar propiedades por tipo
+GET http://localhost:5254/api/properties/search?propertyType=apartment
+
+### Buscar propiedades por tipo de precio
+GET http://localhost:5254/api/properties/search?priceType=sale
+
+### Buscar propiedades destacadas
+GET http://localhost:5254/api/properties/search?featured=true
+
+### Buscar propiedades por rango de precio
+GET http://localhost:5254/api/properties/search?minPrice=1000&maxPrice=5000
+
+### Buscar propiedades por número de habitaciones
+GET http://localhost:5254/api/properties/search?minBedrooms=3
+
+### Buscar propiedades por amenidades
+GET http://localhost:5254/api/properties/search?amenities=pool,gym
+
+### Búsqueda combinada
+GET http://localhost:5254/api/properties/search?city=Orlando&propertyType=house&featured=true&minBedrooms=3
